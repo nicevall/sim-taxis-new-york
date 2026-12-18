@@ -50,9 +50,11 @@ Los mensajes siguen gitmoji con el formato `<emoji> <tipo>(<scope>): <descripci�
 
 | Integrante | Parte |
 |---|---|
-| POR CONFIRMAR | Proyecto Godot y exportación |
-| POR CONFIRMAR | GitHub y publicación |
-| POR CONFIRMAR | Prueba en dispositivos y tabla |
-| POR CONFIRMAR | Presentación Docente por un día |
+| Nicolás Cevallos | Proyecto Godot y exportación web |
+| Iván E. Peralta | Repositorio en GitHub y publicación en GitHub Pages |
+| Manuel A. Pacheco | Prueba en el celular y tabla de prueba |
+| Franco R. Quezada | Escenas reutilizables, carpetas y README |
+
+El Meta Quest no se probó: en la clase no hubo un visor disponible para el grupo.
 
 Integrantes: Franco R. Quezada, Iván E. Peralta, Manuel A. Pacheco y Nicolás Cevallos.
