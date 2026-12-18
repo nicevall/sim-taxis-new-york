@@ -246,7 +246,7 @@ outline_render_priority = 9
 text = "fps"
 
 [node name="MensajeVR" type="Label3D" parent="OrigenXR/CamaraXR"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, -1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, -1.5)
 pixel_size = 0.0018
 font_size = 36
 outline_size = 10

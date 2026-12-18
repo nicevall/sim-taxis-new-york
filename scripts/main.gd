@@ -217,7 +217,7 @@ func _al_iniciar_sesion() -> void:
 		_ocultos_en_ar = get_tree().get_nodes_in_group("oculto_en_ar")
 		for n in _ocultos_en_ar:
 			n.visible = false
-	_avisar("Gatillo derecho: señalar un taxi | A: cambiar de mes | Gatillo izquierdo: más 10 taxis", 6.0)
+	_avisar("Quest: gatillo derecho señala un taxi, A cambia de mes\nCelular: mueve el equipo despacio para mirar", 5.0)
 
 
 func _al_terminar_sesion() -> void:
