@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/taxi.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="amarillo"]
+albedo_color = Color(0.98, 0.78, 0.05, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="vidrio"]
+albedo_color = Color(0.12, 0.16, 0.22, 1)
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="llanta"]
+albedo_color = Color(0.08, 0.08, 0.08, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="m_carroceria"]
+size = Vector3(4.6, 0.8, 1.8)
+
+[sub_resource type="BoxMesh" id="m_cabina"]
+size = Vector3(2.4, 0.6, 1.6)
+
+[sub_resource type="BoxMesh" id="m_letrero"]
+size = Vector3(0.25, 0.25, 0.7)
+
+[sub_resource type="CylinderMesh" id="m_rueda"]
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.25
+
+[sub_resource type="BoxShape3D" id="forma"]
+size = Vector3(4.6, 1.9, 1.8)
+
+[node name="Taxi" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Carroceria" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("m_carroceria")
+surface_material_override/0 = SubResource("amarillo")
+
+[node name="Cabina" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.45, 0)
+mesh = SubResource("m_cabina")
+surface_material_override/0 = SubResource("vidrio")
+
+[node name="Letrero" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.87, 0)
+mesh = SubResource("m_letrero")
+
+[node name="RuedaDI" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 1.45, 0.35, 0.85)
+mesh = SubResource("m_rueda")
+surface_material_override/0 = SubResource("llanta")
+
+[node name="RuedaDD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 1.45, 0.35, -0.85)
+mesh = SubResource("m_rueda")
+surface_material_override/0 = SubResource("llanta")
+
+[node name="RuedaTI" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -1.45, 0.35, 0.85)
+mesh = SubResource("m_rueda")
+surface_material_override/0 = SubResource("llanta")
+
+[node name="RuedaTD" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -1.45, 0.35, -0.85)
+mesh = SubResource("m_rueda")
+surface_material_override/0 = SubResource("llanta")
+
+[node name="Seleccion" type="StaticBody3D" parent="."]
+
+[node name="Forma" type="CollisionShape3D" parent="Seleccion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("forma")

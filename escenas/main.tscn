@@ -1,0 +1,375 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="s_main"]
+[ext_resource type="PackedScene" path="res://escenas/taxi.tscn" id="p_taxi"]
+[ext_resource type="PackedScene" path="res://escenas/edificio.tscn" id="p_edificio"]
+
+[sub_resource type="ProceduralSkyMaterial" id="cielo_mat"]
+sky_top_color = Color(0.25, 0.45, 0.8, 1)
+sky_horizon_color = Color(0.85, 0.75, 0.6, 1)
+ground_horizon_color = Color(0.85, 0.75, 0.6, 1)
+ground_bottom_color = Color(0.3, 0.3, 0.3, 1)
+
+[sub_resource type="Sky" id="cielo"]
+sky_material = SubResource("cielo_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("cielo")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+tonemap_mode = 3
+
+[sub_resource type="StandardMaterial3D" id="asfalto"]
+albedo_color = Color(0.18, 0.18, 0.2, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="acera"]
+albedo_color = Color(0.62, 0.6, 0.57, 1)
+
+[sub_resource type="StandardMaterial3D" id="suelo"]
+albedo_color = Color(0.35, 0.35, 0.36, 1)
+
+[sub_resource type="StandardMaterial3D" id="linea"]
+albedo_color = Color(0.95, 0.8, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="mando"]
+albedo_color = Color(0.15, 0.15, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="rayo"]
+albedo_color = Color(0.3, 0.8, 1, 0.6)
+transparency = 1
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="m_suelo"]
+size = Vector3(200, 0.1, 200)
+
+[sub_resource type="BoxMesh" id="m_calle"]
+size = Vector3(80, 0.1, 8)
+
+[sub_resource type="BoxMesh" id="m_acera"]
+size = Vector3(80, 0.25, 4)
+
+[sub_resource type="BoxMesh" id="m_linea"]
+size = Vector3(80, 0.02, 0.15)
+
+[sub_resource type="BoxMesh" id="m_mando"]
+size = Vector3(0.06, 0.05, 0.14)
+
+[sub_resource type="BoxMesh" id="m_rayo"]
+size = Vector3(0.008, 0.008, 3)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("s_main")
+
+[node name="Entorno" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
+light_energy = 1.1
+
+[node name="Cuadra" type="Node3D" parent="."]
+
+[node name="Suelo" type="MeshInstance3D" parent="Cuadra" groups=["oculto_en_ar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("m_suelo")
+surface_material_override/0 = SubResource("suelo")
+
+[node name="Calle" type="MeshInstance3D" parent="Cuadra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("m_calle")
+surface_material_override/0 = SubResource("asfalto")
+
+[node name="Linea" type="MeshInstance3D" parent="Cuadra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("m_linea")
+surface_material_override/0 = SubResource("linea")
+
+[node name="AceraNorte" type="MeshInstance3D" parent="Cuadra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, -6)
+mesh = SubResource("m_acera")
+surface_material_override/0 = SubResource("acera")
+
+[node name="AceraSur" type="MeshInstance3D" parent="Cuadra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 6)
+mesh = SubResource("m_acera")
+surface_material_override/0 = SubResource("acera")
+
+[node name="Edificios" type="Node3D" parent="Cuadra" groups=["oculto_en_ar"]]
+[node name="EdificioNorte1" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -13)
+alto = 34.0
+ancho = 9.0
+fondo = 10.0
+color = Color(0.45, 0.5, 0.58, 1)
+
+[node name="EdificioNorte2" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -13)
+alto = 22.0
+ancho = 9.0
+fondo = 10.0
+color = Color(0.62, 0.42, 0.35, 1)
+
+[node name="EdificioNorte3" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -13)
+alto = 48.0
+ancho = 9.0
+fondo = 10.0
+color = Color(0.7, 0.68, 0.62, 1)
+
+[node name="EdificioNorte4" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -13)
+alto = 28.0
+ancho = 9.0
+fondo = 10.0
+color = Color(0.38, 0.4, 0.44, 1)
+
+[node name="EdificioNorte5" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -13)
+alto = 40.0
+ancho = 9.0
+fondo = 10.0
+color = Color(0.58, 0.55, 0.5, 1)
+
+[node name="EdificioNorte6" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -13)
+alto = 26.0
+ancho = 9.0
+fondo = 10.0
+color = Color(0.55, 0.5, 0.45, 1)
+
+[node name="EdificioSur1" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 13)
+alto = 24.0
+ancho = 9.0
+fondo = 10.0
+color = Color(0.7, 0.68, 0.62, 1)
+
+[node name="EdificioSur2" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 13)
+alto = 38.0
+ancho = 9.0
+fondo = 10.0
+color = Color(0.38, 0.4, 0.44, 1)
+
+[node name="EdificioSur3" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 13)
+alto = 20.0
+ancho = 9.0
+fondo = 10.0
+color = Color(0.58, 0.55, 0.5, 1)
+
+[node name="EdificioSur4" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 13)
+alto = 44.0
+ancho = 9.0
+fondo = 10.0
+color = Color(0.55, 0.5, 0.45, 1)
+
+[node name="EdificioSur5" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 13)
+alto = 30.0
+ancho = 9.0
+fondo = 10.0
+color = Color(0.45, 0.5, 0.58, 1)
+
+[node name="EdificioSur6" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 13)
+alto = 36.0
+ancho = 9.0
+fondo = 10.0
+color = Color(0.62, 0.42, 0.35, 1)
+
+[node name="Taxis" type="Node3D" parent="."]
+
+[node name="Taxi01" parent="Taxis" instance=ExtResource("p_taxi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15, 0.1, -2)
+
+[node name="Taxi02" parent="Taxis" instance=ExtResource("p_taxi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9, 0.1, -2)
+
+[node name="Taxi03" parent="Taxis" instance=ExtResource("p_taxi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3, 0.1, -2)
+
+[node name="Taxi04" parent="Taxis" instance=ExtResource("p_taxi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3, 0.1, -2)
+
+[node name="Taxi05" parent="Taxis" instance=ExtResource("p_taxi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 0.1, -2)
+
+[node name="Taxi06" parent="Taxis" instance=ExtResource("p_taxi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15, 0.1, -2)
+
+[node name="Taxi07" parent="Taxis" instance=ExtResource("p_taxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.1, 2)
+
+[node name="Taxi08" parent="Taxis" instance=ExtResource("p_taxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.1, 2)
+
+[node name="Taxi09" parent="Taxis" instance=ExtResource("p_taxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, 2)
+
+[node name="Taxi10" parent="Taxis" instance=ExtResource("p_taxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, 2)
+
+[node name="Taxi11" parent="Taxis" instance=ExtResource("p_taxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, 2)
+
+[node name="Taxi12" parent="Taxis" instance=ExtResource("p_taxi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.1, 2)
+
+[node name="Tablero" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -7.9)
+pixel_size = 0.018
+font_size = 48
+outline_size = 14
+text = "MIDTOWN CENTER"
+
+[node name="OrigenXR" type="XROrigin3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 7.5)
+
+[node name="CamaraXR" type="XRCamera3D" parent="OrigenXR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+current = true
+fov = 70.0
+
+[node name="ContadorVR" type="Label3D" parent="OrigenXR/CamaraXR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, -1.2)
+pixel_size = 0.0015
+modulate = Color(0.6, 1, 0.6, 1)
+font_size = 36
+outline_size = 10
+no_depth_test = true
+render_priority = 10
+outline_render_priority = 9
+text = "fps"
+
+[node name="MensajeVR" type="Label3D" parent="OrigenXR/CamaraXR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, -1.5)
+pixel_size = 0.0018
+font_size = 36
+outline_size = 10
+no_depth_test = true
+render_priority = 10
+outline_render_priority = 9
+autowrap_mode = 3
+width = 900.0
+
+[node name="ManoIzquierda" type="XRController3D" parent="OrigenXR"]
+tracker = &"left_hand"
+
+[node name="Mando" type="MeshInstance3D" parent="OrigenXR/ManoIzquierda"]
+mesh = SubResource("m_mando")
+surface_material_override/0 = SubResource("mando")
+
+[node name="ManoDerecha" type="XRController3D" parent="OrigenXR"]
+tracker = &"right_hand"
+
+[node name="Mando" type="MeshInstance3D" parent="OrigenXR/ManoDerecha"]
+mesh = SubResource("m_mando")
+surface_material_override/0 = SubResource("mando")
+
+[node name="Rayo" type="MeshInstance3D" parent="OrigenXR/ManoDerecha"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+mesh = SubResource("m_rayo")
+surface_material_override/0 = SubResource("rayo")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Estado" type="Label" parent="HUD"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 900.0
+offset_bottom = 40.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "Estado"
+
+[node name="Contador" type="Label" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.6, 1, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "fps"
+horizontal_alignment = 2
+
+[node name="Mensaje" type="Label" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -130.0
+offset_bottom = -84.0
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel" type="HBoxContainer" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -64.0
+offset_right = 560.0
+offset_bottom = -12.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Octubre" type="Button" parent="HUD/Panel"]
+custom_minimum_size = Vector2(128, 48)
+layout_mode = 2
+text = "OCTUBRE"
+
+[node name="Noviembre" type="Button" parent="HUD/Panel"]
+custom_minimum_size = Vector2(128, 48)
+layout_mode = 2
+text = "NOVIEMBRE"
+
+[node name="Menos10" type="Button" parent="HUD/Panel"]
+custom_minimum_size = Vector2(128, 48)
+layout_mode = 2
+text = "MENOS 10"
+
+[node name="Mas10" type="Button" parent="HUD/Panel"]
+custom_minimum_size = Vector2(128, 48)
+layout_mode = 2
+text = "MÁS 10"
+
+[node name="BotonesXR" type="VBoxContainer" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -232.0
+offset_top = -124.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="BotonVR" type="Button" parent="HUD/BotonesXR"]
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+text = "Entrar en RV"
+
+[node name="BotonAR" type="Button" parent="HUD/BotonesXR"]
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+text = "Realidad mixta"

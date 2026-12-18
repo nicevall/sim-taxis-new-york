@@ -1,0 +1,8 @@
+#!/bin/sh
+# Hook commit-msg: rechaza el commit si el mensaje no sigue herramientas/gitmoji.md.
+# Se activa una vez por clon con: git config core.hooksPath .githooks
+RAIZ=$(git rev-parse --show-toplevel)
+if command -v python >/dev/null 2>&1; then PY=python
+elif command -v py >/dev/null 2>&1; then PY=py
+else echo "commit-msg: no hay python en el PATH, commit sin validar" >&2; exit 0; fi
+exec "$PY" "$RAIZ/herramientas/gitmoji-check.py" --msg-file "$1" --gitmoji "$RAIZ/herramientas/gitmoji.md"
