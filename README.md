@@ -42,6 +42,10 @@ Los nombres de carpetas y archivos van en minúsculas, sin espacios ni tildes. L
 
 La escena se publica con HTTPS porque el navegador solo permite WebXR en un contexto seguro, y la sesión inmersiva solo se abre tras un gesto del usuario, por eso se entra con un botón.
 
+## Commits
+
+Los mensajes siguen gitmoji con el formato `<emoji> <tipo>(<scope>): <descripción>`, con la tabla y los scopes de `herramientas/gitmoji.md`. El hook `.githooks/commit-msg` rechaza el commit que no cumple, y se activa una vez por clon con `git config core.hooksPath .githooks`.
+
 ## Quién hizo qué
 
 | Integrante | Parte |
