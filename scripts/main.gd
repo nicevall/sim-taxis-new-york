@@ -33,9 +33,13 @@ var _arrastrando := false
 var _distancia_arrastre := 0.0
 var _tween_aviso: Tween = null
 var _ocultos_en_ar: Array[Node] = []
+var _pose_origen: Transform3D
+var _pose_camara: Transform3D
 
 
 func _ready() -> void:
+	_pose_origen = origen.transform
+	_pose_camara = camara.transform
 	var numero := 1
 	for taxi in $Taxis.get_children():
 		taxi.numero = numero
@@ -64,7 +68,10 @@ func _process(delta: float) -> void:
 	_acumulado += delta
 	if _acumulado >= 0.25:
 		_acumulado = 0.0
-		var texto := "%d fps | %.1f ms por cuadro" % [Engine.get_frames_per_second(), _ms_cuadro]
+		var texto := "%d fps | %.1f ms por cuadro\n%d llamadas de dibujo | %d triángulos" % [
+			Engine.get_frames_per_second(), _ms_cuadro,
+			Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+			Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)]
 		contador.text = texto
 		contador_vr.text = texto
 
@@ -101,8 +108,16 @@ func _actualizar_escena() -> void:
 # ------------------------------------------------------------------
 # PC y celular: arrastrar para mirar, clic o toque para señalar un taxi
 # ------------------------------------------------------------------
+## El modo medición (scripts/medicion.gd) devuelve la cámara aquí antes de medir.
+func volver_a_pose_inicial() -> void:
+	_arrastrando = false
+	if not en_xr:
+		origen.transform = _pose_origen
+		camara.transform = _pose_camara
+
+
 func _unhandled_input(evento: InputEvent) -> void:
-	if en_xr:
+	if en_xr or $HUD/Medicion.midiendo:
 		return
 	if evento is InputEventMouseButton and evento.button_index == MOUSE_BUTTON_LEFT:
 		if evento.pressed:

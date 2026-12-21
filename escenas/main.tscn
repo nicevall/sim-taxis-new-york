@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/main.gd" id="s_main"]
 [ext_resource type="PackedScene" path="res://escenas/taxi.tscn" id="p_taxi"]
 [ext_resource type="PackedScene" path="res://escenas/edificio.tscn" id="p_edificio"]
+[ext_resource type="Script" path="res://scripts/medicion.gd" id="s_medicion"]
 
 [sub_resource type="ProceduralSkyMaterial" id="cielo_mat"]
 sky_top_color = Color(0.25, 0.45, 0.8, 1)
@@ -291,10 +292,10 @@ text = "Estado"
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -330.0
+offset_left = -560.0
 offset_top = 12.0
 offset_right = -12.0
-offset_bottom = 40.0
+offset_bottom = 64.0
 grow_horizontal = 0
 theme_override_colors/font_color = Color(0.6, 1, 0.6, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -373,3 +374,6 @@ text = "Entrar en RV"
 custom_minimum_size = Vector2(220, 52)
 layout_mode = 2
 text = "Realidad mixta"
+
+[node name="Medicion" type="Control" parent="HUD"]
+script = ExtResource("s_medicion")
