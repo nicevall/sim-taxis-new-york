@@ -164,6 +164,9 @@ func _nueva_replica(ahora: int) -> void:
 	_peor_ms = 0.0
 	_suma_llamadas = 0.0
 	_suma_triangulos = 0.0
+	if _main.en_xr:
+		# Dentro del visor el HUD no se ve: el aviso sale en el letrero pegado a la cámara.
+		_main._avisar("Réplica %d de %d: quédate quieto" % [_replica, REPLICAS], 4.0)
 
 
 func _cerrar_replica(segundos: float) -> void:
@@ -190,6 +193,8 @@ func _terminar() -> void:
 	_tabla.text = "\n".join(lineas)
 	_boton_csv.disabled = false
 	_pintar_botones()
+	if _main.en_xr:
+		_main._avisar("Medición lista. Sal de la RV y toca DESCARGAR CSV.", 10.0)
 	if not OS.has_feature("web"):
 		_guardar_local()
 		if "--medir" in OS.get_cmdline_user_args():
