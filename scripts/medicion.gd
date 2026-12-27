@@ -21,6 +21,10 @@ var _inicio_fase_us := 0
 var _cuadros := 0
 var _suma_llamadas := 0.0
 var _suma_triangulos := 0.0
+var _suma_logica := 0.0
+var _logica_ms := 0.0
+var _inicio_logica_us := 0
+var _suma_fisica := 0.0
 var _peor_ms := 0.0
 var _ultimo_us := 0
 var _filas: Array[String] = []
@@ -36,6 +40,9 @@ var _tabla: Label
 
 
 func _ready() -> void:
+	# Entre estas dos señales corren todos los _process de la escena, antes de dibujar.
+	get_tree().process_frame.connect(_empieza_logica)
+	RenderingServer.frame_pre_draw.connect(_termina_logica)
 	_main = get_parent().get_parent()
 	if "--rapido" in OS.get_cmdline_user_args():
 		# Solo para comprobar el script: 2 s por fase en lugar de 30.
@@ -54,10 +61,21 @@ func _ready() -> void:
 		_empezar.call_deferred()
 
 
+func _empieza_logica() -> void:
+	_inicio_logica_us = Time.get_ticks_usec()
+
+
+func _termina_logica() -> void:
+	_logica_ms = (Time.get_ticks_usec() - _inicio_logica_us) / 1000.0
+
+
 func _construir_panel() -> void:
 	set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	position = Vector2(-292, 72)
-	size = Vector2(280, 0)
+	# Con position el panel quedaba a la izquierda de la pantalla: los offsets sí parten del borde derecho.
+	offset_left = -292.0
+	offset_right = -12.0
+	offset_top = 72.0
+	offset_bottom = 72.0
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var caja := VBoxContainer.new()
 	caja.add_theme_constant_override("separation", 6)
@@ -151,6 +169,9 @@ func _process(_delta: float) -> void:
 	_peor_ms = maxf(_peor_ms, ms)
 	_suma_llamadas += Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
 	_suma_triangulos += Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)
+	# Prueba 3: la lógica se cronometra; la física es el monitor de Godot, que guarda el peor paso reciente.
+	_suma_logica += _logica_ms
+	_suma_fisica += Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
 	_estado.text = "Réplica %d de %d (%s): %d s" % [_replica, REPLICAS, condicion(), ceili(_duracion_replica - transcurrido)]
 	if transcurrido >= _duracion_replica:
 		_cerrar_replica(transcurrido)
@@ -169,6 +190,8 @@ func _nueva_replica(ahora: int) -> void:
 	_peor_ms = 0.0
 	_suma_llamadas = 0.0
 	_suma_triangulos = 0.0
+	_suma_logica = 0.0
+	_suma_fisica = 0.0
 	if _main.en_xr:
 		# Dentro del visor el HUD no se ve: el aviso sale en el letrero pegado a la cámara.
 		_main._avisar("Réplica %d de %d: quédate quieto" % [_replica, REPLICAS], 4.0)
@@ -178,11 +201,11 @@ func _cerrar_replica(segundos: float) -> void:
 	var n := maxi(_cuadros, 1)
 	var fps := _cuadros / segundos
 	var ms := segundos * 1000.0 / n
-	var fila := "%s,%s,%d,%.2f,%d,%.2f,%.3f,%.2f,%.1f,%.0f,%s,%s,%dx%d,%s" % [
+	var fila := "%s,%s,%d,%.2f,%d,%.2f,%.3f,%.2f,%.1f,%.0f,%s,%s,%dx%d,%s,%.3f,%.3f" % [
 		VERSION, condicion(), _replica, segundos, _cuadros, fps, ms, _peor_ms,
 		_suma_llamadas / n, _suma_triangulos / n, OS.get_name(), _navegador(),
 		get_viewport().get_visible_rect().size.x, get_viewport().get_visible_rect().size.y,
-		Time.get_datetime_string_from_system()]
+		Time.get_datetime_string_from_system(), _suma_logica / n, _suma_fisica / n]
 	_filas.append(fila)
 	print("MEDICION ", fila)
 
@@ -207,7 +230,7 @@ func _terminar() -> void:
 
 
 func _csv() -> String:
-	var cabecera := "version,condicion,replica,segundos,cuadros,fps_medio,ms_medio,ms_peor,llamadas_dibujo,triangulos,sistema,navegador,ventana_px,fecha_hora"
+	var cabecera := "version,condicion,replica,segundos,cuadros,fps_medio,ms_medio,ms_peor,llamadas_dibujo,triangulos,sistema,navegador,ventana_px,fecha_hora,logica_ms,fisica_ms"
 	return cabecera + "\n" + "\n".join(_filas) + "\n"
 
 
