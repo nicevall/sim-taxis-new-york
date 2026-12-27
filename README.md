@@ -2,7 +2,7 @@
 
 Proyecto del Grupo 3 de Simulación y Realidad Virtual (UIDE Loja, 2026). La escena muestra una cuadra de Midtown Center, la zona 161 de la Taxi and Limousine Commission de Nueva York, en la hora pico de 17:00 a 18:00 de un día laborable, con la flota de taxis amarillos que recoge pasajeros en esa zona. Corre en el computador, en el celular y en un Meta Quest desde el navegador, con WebXR.
 
-**Escena publicada:** https://USUARIO.github.io/sim-taxis-new-york/ (se completa al activar GitHub Pages)
+**Escena publicada:** https://nicevall.github.io/sim-taxis-new-york/. Las versiones medidas en la GTA S8 están en `/base/`, `/opt1/` y `/opt2/`, y sus datos en `mediciones/`.
 
 ## Qué hace
 

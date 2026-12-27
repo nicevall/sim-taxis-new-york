@@ -1,0 +1,6 @@
+version,condicion,replica,segundos,cuadros,fps_medio,ms_medio,ms_peor,llamadas_dibujo,triangulos,sistema,navegador,ventana_px,fecha_hora,logica_ms,fisica_ms
+opt1,linea_base,1,30.00,4463,148.75,6.723,39.70,41.0,32887,Web,Mozilla/5.0 (Linux; Android 15; SM-A346M) AppleWebKit/537.36 (KHTML; like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36,1602x720,2026-12-27T18:07:42,0.496,1.318
+opt1,linea_base,2,30.00,4434,147.78,6.767,49.40,41.0,32887,Web,Mozilla/5.0 (Linux; Android 15; SM-A346M) AppleWebKit/537.36 (KHTML; like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36,1602x720,2026-12-27T18:08:12,0.480,1.397
+opt1,linea_base,3,30.00,4375,145.83,6.858,36.30,41.0,32887,Web,Mozilla/5.0 (Linux; Android 15; SM-A346M) AppleWebKit/537.36 (KHTML; like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36,1602x720,2026-12-27T18:08:42,0.488,1.285
+opt1,linea_base,4,30.00,4549,151.62,6.595,502.20,41.0,32887,Web,Mozilla/5.0 (Linux; Android 15; SM-A346M) AppleWebKit/537.36 (KHTML; like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36,1602x720,2026-12-27T18:09:12,0.469,1.422
+opt1,linea_base,5,30.00,4351,145.02,6.896,60.60,41.0,32887,Web,Mozilla/5.0 (Linux; Android 15; SM-A346M) AppleWebKit/537.36 (KHTML; like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36,1602x720,2026-12-27T18:09:42,0.481,1.754

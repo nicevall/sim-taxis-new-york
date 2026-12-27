@@ -1,0 +1,6 @@
+version,condicion,replica,segundos,cuadros,fps_medio,ms_medio,ms_peor,llamadas_dibujo,triangulos,sistema,navegador,ventana_px,fecha_hora,logica_ms,fisica_ms
+opt1,linea_base,1,30.00,16705,556.81,1.796,30.90,41.0,32887,Web,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML; like Gecko) Chrome/159.0.0.0 Safari/537.36,1280x720,2026-12-27T18:17:22,0.053,0.201
+opt1,linea_base,2,30.00,16358,545.26,1.834,7.20,41.0,32887,Web,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML; like Gecko) Chrome/159.0.0.0 Safari/537.36,1280x720,2026-12-27T18:17:52,0.052,0.200
+opt1,linea_base,3,30.00,16233,541.09,1.848,6.70,41.0,32887,Web,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML; like Gecko) Chrome/159.0.0.0 Safari/537.36,1280x720,2026-12-27T18:18:22,0.052,0.188
+opt1,linea_base,4,30.00,16082,536.04,1.866,7.10,41.0,32887,Web,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML; like Gecko) Chrome/159.0.0.0 Safari/537.36,1280x720,2026-12-27T18:18:52,0.051,0.170
+opt1,linea_base,5,30.00,15361,512.02,1.953,8.70,41.0,32887,Web,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML; like Gecko) Chrome/159.0.0.0 Safari/537.36,1280x720,2026-12-27T18:19:22,0.053,0.254

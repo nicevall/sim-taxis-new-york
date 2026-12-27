@@ -1,0 +1,6 @@
+version,condicion,replica,segundos,cuadros,fps_medio,ms_medio,ms_peor,llamadas_dibujo,triangulos,sistema,navegador,ventana_px,fecha_hora,logica_ms,fisica_ms
+opt1,linea_base,1,30.00,38413,1280.42,0.781,513.14,41.0,32890,Windows,editor,1280x720,2026-12-27T18:23:39,0.024,0.051
+opt1,linea_base,2,30.00,39136,1304.53,0.767,518.08,41.0,32890,Windows,editor,1280x720,2026-12-27T18:24:09,0.024,0.045
+opt1,linea_base,3,30.00,42966,1432.18,0.698,514.43,41.0,32890,Windows,editor,1280x720,2026-12-27T18:24:39,0.023,0.053
+opt1,linea_base,4,30.08,43404,1442.95,0.693,513.68,41.0,32890,Windows,editor,1280x720,2026-12-27T18:25:09,0.023,0.051
+opt1,linea_base,5,30.00,44211,1473.67,0.679,517.60,41.0,32890,Windows,editor,1280x720,2026-12-27T18:25:39,0.023,0.050
