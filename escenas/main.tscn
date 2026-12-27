@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://escenas/edificio.tscn" id="p_edificio"]
 [ext_resource type="Script" path="res://scripts/medicion.gd" id="s_medicion"]
 [ext_resource type="Script" path="res://scripts/flota.gd" id="s_flota"]
+[ext_resource type="Script" path="res://scripts/edificios.gd" id="s_edificios"]
 
 [sub_resource type="ProceduralSkyMaterial" id="cielo_mat"]
 sky_top_color = Color(0.25, 0.45, 0.8, 1)
@@ -99,6 +100,8 @@ mesh = SubResource("m_acera")
 surface_material_override/0 = SubResource("acera")
 
 [node name="Edificios" type="Node3D" parent="Cuadra" groups=["oculto_en_ar"]]
+script = ExtResource("s_edificios")
+
 [node name="EdificioNorte1" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -13)
 alto = 34.0
