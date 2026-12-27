@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://escenas/taxi.tscn" id="p_taxi"]
 [ext_resource type="PackedScene" path="res://escenas/edificio.tscn" id="p_edificio"]
 [ext_resource type="Script" path="res://scripts/medicion.gd" id="s_medicion"]
+[ext_resource type="Script" path="res://scripts/flota.gd" id="s_flota"]
 
 [sub_resource type="ProceduralSkyMaterial" id="cielo_mat"]
 sky_top_color = Color(0.25, 0.45, 0.8, 1)
@@ -183,6 +184,7 @@ fondo = 10.0
 color = Color(0.62, 0.42, 0.35, 1)
 
 [node name="Taxis" type="Node3D" parent="."]
+script = ExtResource("s_flota")
 
 [node name="Taxi01" parent="Taxis" instance=ExtResource("p_taxi")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15, 0.1, -2)

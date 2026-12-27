@@ -5,7 +5,7 @@ extends Control
 ## Al terminar se ve la tabla en pantalla y se descarga un CSV (en la web) o se guarda en user:// (en el editor).
 
 ## Versión de la escena que se mide: base, opt1 u opt2. Cambia con cada commit de optimización.
-const VERSION := "base"
+const VERSION := "opt1"
 const CALENTAMIENTO_S := 30.0
 const REPLICA_S := 30.0
 const REPLICAS := 5
