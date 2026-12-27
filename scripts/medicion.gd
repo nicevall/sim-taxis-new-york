@@ -45,6 +45,11 @@ func _ready() -> void:
 		# El protocolo pide medir la PC en el editor con el V-Sync desactivado.
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	_construir_panel()
+	# Pruebas de diagnóstico desde la línea de comandos, con el mismo protocolo.
+	if "--escala" in OS.get_cmdline_user_args():
+		_alternar_escala()
+	if "--sin-taxis" in OS.get_cmdline_user_args():
+		_alternar_taxis.call_deferred()
 	if "--medir" in OS.get_cmdline_user_args():
 		_empezar.call_deferred()
 
