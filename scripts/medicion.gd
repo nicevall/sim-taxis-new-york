@@ -5,7 +5,7 @@ extends Control
 ## Al terminar se ve la tabla en pantalla y se descarga un CSV (en la web) o se guarda en user:// (en el editor).
 
 ## Versión de la escena que se mide: base, opt1 u opt2. Cambia con cada commit de optimización.
-const VERSION := "opt2"
+const VERSION := "cuadra_b"
 const CALENTAMIENTO_S := 30.0
 const REPLICA_S := 30.0
 const REPLICAS := 5
@@ -57,7 +57,8 @@ func _ready() -> void:
 		_alternar_escala()
 	if "--sin-taxis" in OS.get_cmdline_user_args():
 		_alternar_taxis.call_deferred()
-	if "--medir" in OS.get_cmdline_user_args():
+	var pedido_web: bool = OS.has_feature("web") and JavaScriptBridge.eval("location.search.includes('medir')", true)
+	if pedido_web or "--medir" in OS.get_cmdline_user_args():
 		_empezar.call_deferred()
 
 

@@ -2,39 +2,66 @@
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="s_main"]
 [ext_resource type="PackedScene" path="res://escenas/taxi.tscn" id="p_taxi"]
-[ext_resource type="PackedScene" path="res://escenas/edificio.tscn" id="p_edificio"]
 [ext_resource type="Script" path="res://scripts/medicion.gd" id="s_medicion"]
 [ext_resource type="Script" path="res://scripts/flota.gd" id="s_flota"]
-[ext_resource type="Script" path="res://scripts/edificios.gd" id="s_edificios"]
+[ext_resource type="Script" path="res://scripts/cuadra.gd" id="s_edificios"]
+[ext_resource type="Script" path="res://scripts/tablero.gd" id="s_tablero"]
+[ext_resource type="Shader" path="res://materiales/suelo.gdshader" id="sh_suelo"]
+[ext_resource type="Texture2D" path="res://modelos/cuadra/asfalto.png" id="t_asfalto"]
+[ext_resource type="Texture2D" path="res://modelos/cuadra/acera.png" id="t_acera"]
+[ext_resource type="Texture2D" path="res://modelos/cuadra/luz_suelo.png" id="t_luz"]
 
 [sub_resource type="ProceduralSkyMaterial" id="cielo_mat"]
-sky_top_color = Color(0.25, 0.45, 0.8, 1)
-sky_horizon_color = Color(0.85, 0.75, 0.6, 1)
-ground_horizon_color = Color(0.85, 0.75, 0.6, 1)
-ground_bottom_color = Color(0.3, 0.3, 0.3, 1)
+sky_top_color = Color(0.3, 0.48, 0.78, 1)
+sky_horizon_color = Color(0.96, 0.78, 0.6, 1)
+sky_curve = 0.2
+ground_horizon_color = Color(0.7, 0.58, 0.5, 1)
+ground_bottom_color = Color(0.2, 0.19, 0.19, 1)
 
 [sub_resource type="Sky" id="cielo"]
 sky_material = SubResource("cielo_mat")
+radiance_size = 1
 
 [sub_resource type="Environment" id="env"]
 background_mode = 2
 sky = SubResource("cielo")
 ambient_light_source = 3
-ambient_light_energy = 0.6
-tonemap_mode = 3
+ambient_light_energy = 0.9
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.93, 0.78, 0.64, 1)
+fog_density = 0.55
+fog_sky_affect = 0.0
+fog_depth_begin = 25.0
+fog_depth_end = 130.0
 
-[sub_resource type="StandardMaterial3D" id="asfalto"]
-albedo_color = Color(0.18, 0.18, 0.2, 1)
-roughness = 0.95
+[sub_resource type="ShaderMaterial" id="asfalto"]
+shader = ExtResource("sh_suelo")
+shader_parameter/detalle = ExtResource("t_asfalto")
+shader_parameter/luz = ExtResource("t_luz")
+shader_parameter/tinte = Color(2.3, 2.2, 2.15, 1)
+shader_parameter/metros = 5.0
+shader_parameter/junta = 0.0
 
-[sub_resource type="StandardMaterial3D" id="acera"]
-albedo_color = Color(0.62, 0.6, 0.57, 1)
+[sub_resource type="ShaderMaterial" id="acera"]
+shader = ExtResource("sh_suelo")
+shader_parameter/detalle = ExtResource("t_acera")
+shader_parameter/luz = ExtResource("t_luz")
+shader_parameter/tinte = Color(2.5, 2.35, 2.15, 1)
+shader_parameter/metros = 3.0
+shader_parameter/junta = 1.5
 
 [sub_resource type="StandardMaterial3D" id="suelo"]
-albedo_color = Color(0.35, 0.35, 0.36, 1)
+albedo_color = Color(0.35, 0.33, 0.32, 1)
+shading_mode = 0
 
-[sub_resource type="StandardMaterial3D" id="linea"]
-albedo_color = Color(0.95, 0.8, 0.2, 1)
+[sub_resource type="ShaderMaterial" id="linea"]
+shader = ExtResource("sh_suelo")
+shader_parameter/detalle = ExtResource("t_acera")
+shader_parameter/luz = ExtResource("t_luz")
+shader_parameter/tinte = Color(2.6, 1.9, 0.35, 1)
+shader_parameter/metros = 3.0
+shader_parameter/junta = 0.0
 
 [sub_resource type="StandardMaterial3D" id="mando"]
 albedo_color = Color(0.15, 0.15, 0.18, 1)
@@ -45,22 +72,32 @@ transparency = 1
 shading_mode = 0
 
 [sub_resource type="BoxMesh" id="m_suelo"]
-size = Vector3(200, 0.1, 200)
+size = Vector3(400, 0.1, 400)
 
 [sub_resource type="BoxMesh" id="m_calle"]
-size = Vector3(80, 0.1, 8)
+size = Vector3(320, 0.1, 8)
 
 [sub_resource type="BoxMesh" id="m_acera"]
-size = Vector3(80, 0.25, 4)
+size = Vector3(320, 0.25, 4.6)
 
 [sub_resource type="BoxMesh" id="m_linea"]
-size = Vector3(80, 0.02, 0.15)
+size = Vector3(320, 0.02, 0.12)
 
 [sub_resource type="BoxMesh" id="m_mando"]
 size = Vector3(0.06, 0.05, 0.14)
 
 [sub_resource type="BoxMesh" id="m_rayo"]
 size = Vector3(0.008, 0.008, 3)
+
+[sub_resource type="QuadMesh" id="m_tablero"]
+size = Vector2(12.6, 4.2)
+
+[sub_resource type="BoxMesh" id="m_marco"]
+size = Vector3(12.84, 4.44, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="marco"]
+albedo_color = Color(0.03, 0.028, 0.026, 1)
+shading_mode = 0
 
 [node name="Main" type="Node3D"]
 script = ExtResource("s_main")
@@ -69,8 +106,9 @@ script = ExtResource("s_main")
 environment = SubResource("env")
 
 [node name="Sol" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
-light_energy = 1.1
+transform = Transform3D(0.7071, 0.3395, -0.6202, 0.0000, 0.8772, 0.4802, 0.7071, -0.3395, 0.6202, 0, 20, 0)
+light_color = Color(1, 0.86, 0.68, 1)
+light_energy = 0.8
 
 [node name="Cuadra" type="Node3D" parent="."]
 
@@ -90,101 +128,17 @@ mesh = SubResource("m_linea")
 surface_material_override/0 = SubResource("linea")
 
 [node name="AceraNorte" type="MeshInstance3D" parent="Cuadra"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, -6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, -6.3)
 mesh = SubResource("m_acera")
 surface_material_override/0 = SubResource("acera")
 
 [node name="AceraSur" type="MeshInstance3D" parent="Cuadra"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 6.3)
 mesh = SubResource("m_acera")
 surface_material_override/0 = SubResource("acera")
 
 [node name="Edificios" type="Node3D" parent="Cuadra" groups=["oculto_en_ar"]]
 script = ExtResource("s_edificios")
-
-[node name="EdificioNorte1" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -13)
-alto = 34.0
-ancho = 9.0
-fondo = 10.0
-color = Color(0.45, 0.5, 0.58, 1)
-
-[node name="EdificioNorte2" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -13)
-alto = 22.0
-ancho = 9.0
-fondo = 10.0
-color = Color(0.62, 0.42, 0.35, 1)
-
-[node name="EdificioNorte3" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -13)
-alto = 48.0
-ancho = 9.0
-fondo = 10.0
-color = Color(0.7, 0.68, 0.62, 1)
-
-[node name="EdificioNorte4" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -13)
-alto = 28.0
-ancho = 9.0
-fondo = 10.0
-color = Color(0.38, 0.4, 0.44, 1)
-
-[node name="EdificioNorte5" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -13)
-alto = 40.0
-ancho = 9.0
-fondo = 10.0
-color = Color(0.58, 0.55, 0.5, 1)
-
-[node name="EdificioNorte6" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -13)
-alto = 26.0
-ancho = 9.0
-fondo = 10.0
-color = Color(0.55, 0.5, 0.45, 1)
-
-[node name="EdificioSur1" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 13)
-alto = 24.0
-ancho = 9.0
-fondo = 10.0
-color = Color(0.7, 0.68, 0.62, 1)
-
-[node name="EdificioSur2" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 13)
-alto = 38.0
-ancho = 9.0
-fondo = 10.0
-color = Color(0.38, 0.4, 0.44, 1)
-
-[node name="EdificioSur3" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 13)
-alto = 20.0
-ancho = 9.0
-fondo = 10.0
-color = Color(0.58, 0.55, 0.5, 1)
-
-[node name="EdificioSur4" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 13)
-alto = 44.0
-ancho = 9.0
-fondo = 10.0
-color = Color(0.55, 0.5, 0.45, 1)
-
-[node name="EdificioSur5" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 13)
-alto = 30.0
-ancho = 9.0
-fondo = 10.0
-color = Color(0.45, 0.5, 0.58, 1)
-
-[node name="EdificioSur6" parent="Cuadra/Edificios" instance=ExtResource("p_edificio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 13)
-alto = 36.0
-ancho = 9.0
-fondo = 10.0
-color = Color(0.62, 0.42, 0.35, 1)
 
 [node name="Taxis" type="Node3D" parent="."]
 script = ExtResource("s_flota")
@@ -225,12 +179,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, 2)
 [node name="Taxi12" parent="Taxis" instance=ExtResource("p_taxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.1, 2)
 
-[node name="Tablero" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -7.9)
-pixel_size = 0.018
-font_size = 48
-outline_size = 14
-text = "MIDTOWN CENTER"
+[node name="Tablero" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.1, -7.3)
+mesh = SubResource("m_tablero")
+script = ExtResource("s_tablero")
+
+[node name="Marco" type="MeshInstance3D" parent="Tablero"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.09)
+mesh = SubResource("m_marco")
+surface_material_override/0 = SubResource("marco")
 
 [node name="OrigenXR" type="XROrigin3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 7.5)
@@ -283,102 +240,113 @@ surface_material_override/0 = SubResource("rayo")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
-[node name="Estado" type="Label" parent="HUD"]
-offset_left = 12.0
-offset_top = 12.0
-offset_right = 900.0
-offset_bottom = 40.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 18
-text = "Estado"
-
 [node name="Contador" type="Label" parent="HUD"]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -560.0
-offset_top = 12.0
-offset_right = -12.0
-offset_bottom = 64.0
-grow_horizontal = 0
-theme_override_colors/font_color = Color(0.6, 1, 0.6, 1)
+visible = false
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 500.0
+offset_bottom = 72.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 18
 text = "fps"
-horizontal_alignment = 2
 
 [node name="Mensaje" type="Label" parent="HUD"]
-anchors_preset = 12
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 7
+anchor_left = 0.5
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_top = -130.0
-offset_bottom = -84.0
+offset_top = -156.0
+offset_bottom = -112.0
+grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
-autowrap_mode = 3
 
-[node name="Panel" type="HBoxContainer" parent="HUD"]
+[node name="Barra" type="PanelContainer" parent="HUD"]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = -64.0
-offset_right = 560.0
-offset_bottom = -12.0
+offset_left = 20.0
+offset_top = -96.0
+offset_bottom = -20.0
 grow_vertical = 0
-mouse_filter = 2
+
+[node name="Fila" type="HBoxContainer" parent="HUD/Barra"]
+layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Octubre" type="Button" parent="HUD/Panel"]
-custom_minimum_size = Vector2(128, 48)
+[node name="Octubre" type="Button" parent="HUD/Barra/Fila"]
+custom_minimum_size = Vector2(116, 52)
 layout_mode = 2
-text = "OCTUBRE"
+toggle_mode = true
+text = "Octubre"
 
-[node name="Noviembre" type="Button" parent="HUD/Panel"]
-custom_minimum_size = Vector2(128, 48)
+[node name="Noviembre" type="Button" parent="HUD/Barra/Fila"]
+custom_minimum_size = Vector2(116, 52)
 layout_mode = 2
-text = "NOVIEMBRE"
+toggle_mode = true
+text = "Noviembre"
 
-[node name="Menos10" type="Button" parent="HUD/Panel"]
-custom_minimum_size = Vector2(128, 48)
+[node name="Espacio" type="Control" parent="HUD/Barra/Fila"]
+custom_minimum_size = Vector2(12, 0)
 layout_mode = 2
-text = "MENOS 10"
 
-[node name="Mas10" type="Button" parent="HUD/Panel"]
-custom_minimum_size = Vector2(128, 48)
+[node name="Menos10" type="Button" parent="HUD/Barra/Fila"]
+custom_minimum_size = Vector2(56, 52)
 layout_mode = 2
-text = "MÁS 10"
+tooltip_text = "Quitar 10 taxis"
+text = "−"
 
-[node name="BotonesXR" type="VBoxContainer" parent="HUD"]
+[node name="Flota" type="Label" parent="HUD/Barra/Fila"]
+custom_minimum_size = Vector2(118, 0)
+layout_mode = 2
+horizontal_alignment = 1
+text = "200 taxis"
+
+[node name="Mas10" type="Button" parent="HUD/Barra/Fila"]
+custom_minimum_size = Vector2(56, 52)
+layout_mode = 2
+tooltip_text = "Sumar 10 taxis"
+text = "+"
+
+[node name="BotonesXR" type="HBoxContainer" parent="HUD"]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -232.0
-offset_top = -124.0
-offset_right = -12.0
-offset_bottom = -12.0
+offset_left = -20.0
+offset_top = -84.0
+offset_right = -20.0
+offset_bottom = -32.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 theme_override_constants/separation = 8
 
+[node name="BotonAR" type="Button" parent="HUD/BotonesXR"]
+custom_minimum_size = Vector2(150, 52)
+layout_mode = 2
+text = "Realidad mixta"
+
 [node name="BotonVR" type="Button" parent="HUD/BotonesXR"]
-custom_minimum_size = Vector2(220, 52)
+custom_minimum_size = Vector2(150, 52)
 layout_mode = 2
 text = "Entrar en RV"
 
-[node name="BotonAR" type="Button" parent="HUD/BotonesXR"]
-custom_minimum_size = Vector2(220, 52)
-layout_mode = 2
-text = "Realidad mixta"
+[node name="Rendimiento" type="Button" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 60.0
+grow_horizontal = 0
+toggle_mode = true
+text = "Rendimiento"
 
 [node name="Medicion" type="Control" parent="HUD"]
 script = ExtResource("s_medicion")

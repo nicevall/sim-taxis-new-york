@@ -2,6 +2,7 @@ extends Node3D
 ## Escena principal: una cuadra de Midtown Center (zona 161 de la TLC) en la hora pico de 17:00 a 18:00.
 ## Controla el tablero (mes y flota), la selección de taxis, el contador de rendimiento y la entrada a RV por WebXR.
 
+const Estilo := preload("res://scripts/estilo.gd")
 const FLOTA_MIN := 170
 const FLOTA_MAX := 220
 const TAXIS_POR_MODELO := 20  # cada taxi de la calle representa unos 20 taxis de la flota
@@ -11,7 +12,7 @@ const VIAJES_POR_HORA := {"octubre": 524, "noviembre": 486}
 
 @onready var camara: XRCamera3D = $OrigenXR/CamaraXR
 @onready var origen: XROrigin3D = $OrigenXR
-@onready var tablero: Label3D = $Tablero
+@onready var tablero = $Tablero
 @onready var contador: Label = $HUD/Contador
 @onready var contador_vr: Label3D = $OrigenXR/CamaraXR/ContadorVR
 @onready var mensaje: Label = $HUD/Mensaje
@@ -44,15 +45,50 @@ func _ready() -> void:
 	for taxi in $Taxis.get_children():
 		taxi.numero = numero
 		numero += 1
-	$HUD/Panel/Octubre.pressed.connect(_elegir_mes.bind("octubre"))
-	$HUD/Panel/Noviembre.pressed.connect(_elegir_mes.bind("noviembre"))
-	$HUD/Panel/Menos10.pressed.connect(_cambiar_flota.bind(-10))
-	$HUD/Panel/Mas10.pressed.connect(_cambiar_flota.bind(10))
+	_preparar_panel()
 	mano_der.button_pressed.connect(_boton_mano_derecha)
 	mano_izq.button_pressed.connect(_boton_mano_izquierda)
 	_actualizar_escena()
 	_mostrar_elementos_xr(false)
 	_configurar_webxr()
+
+
+## Panel de la pantalla: mes, flota, entrada a RV y, plegado, el rendimiento con su medición.
+func _preparar_panel() -> void:
+	var tema := Estilo.tema()
+	for nodo in $HUD.get_children():
+		nodo.theme = tema
+	for l in [mensaje_vr, contador_vr]:
+		l.font = Estilo.letra(700)
+	mensaje.add_theme_stylebox_override("normal", Estilo.caja(Color(Estilo.NEGRO, 0.9), 10, 18, 8))
+	Estilo.principal(boton_vr)
+	var grupo := ButtonGroup.new()
+	for nombre in ["Octubre", "Noviembre"]:
+		var b: Button = $HUD/Barra/Fila.get_node(nombre)
+		b.button_group = grupo
+		b.pressed.connect(_elegir_mes.bind(nombre.to_lower()))
+	$HUD/Barra/Fila/Menos10.pressed.connect(_cambiar_flota.bind(-10))
+	$HUD/Barra/Fila/Mas10.pressed.connect(_cambiar_flota.bind(10))
+	$HUD/Rendimiento.toggled.connect(_ver_rendimiento)
+	$HUD/Medicion.visible = false
+	get_window().size_changed.connect(_ajustar_escala)
+	_ajustar_escala()
+	if OS.has_feature("web") and JavaScriptBridge.eval("location.search.includes('medir')", true):
+		$HUD/Rendimiento.button_pressed = true
+
+
+func _ver_rendimiento(abierto: bool) -> void:
+	contador.visible = abierto
+	$HUD/Medicion.visible = abierto
+
+
+## En un teléfono el lienzo de 720 de alto se reduce: se agranda el panel para que cada botón mida unos 44 px reales.
+func _ajustar_escala() -> void:
+	var ventana := get_window()
+	var alto := ventana.size.y / maxf(DisplayServer.screen_get_scale(), 1.0)
+	var ancho := ventana.size.x / maxf(DisplayServer.screen_get_scale(), 1.0)
+	var reduccion := minf(alto / 720.0, ancho / 1280.0)
+	ventana.content_scale_factor = clampf(0.85 / reduccion, 1.0, 1.6)
 
 
 ## Los mandos y los letreros pegados a la cámara solo se ven dentro del visor.
@@ -82,13 +118,15 @@ func _process(delta: float) -> void:
 func _elegir_mes(nuevo: String) -> void:
 	mes = nuevo
 	_actualizar_escena()
-	_avisar("Mes: " + mes.capitalize())
+	if en_xr:
+		_avisar("Mes: " + mes.capitalize())
 
 
 func _cambiar_flota(paso: int) -> void:
 	flota = clampi(flota + paso, FLOTA_MIN, FLOTA_MAX)
 	_actualizar_escena()
-	_avisar("Flota: %d taxis" % flota)
+	if en_xr:
+		_avisar("Flota: %d taxis" % flota)
 
 
 func _actualizar_escena() -> void:
@@ -98,11 +136,12 @@ func _actualizar_escena() -> void:
 	for taxi in $Taxis.get_children():
 		taxi.visible = i < visibles
 		i += 1
-	tablero.text = "MIDTOWN CENTER, 17:00 A 18:00\nMes: %s 2023\nViajes por hora: %d\nFlota: %d taxis\nViajes por taxi: %.2f" % [
-		mes.capitalize(), viajes, flota, (float(viajes) / flota)]
-	tablero.text = tablero.text.replace(".", ",")
-	$HUD/Estado.text = "Mes: %s | Viajes por hora: %d | Flota: %d | En la calle: %d taxis (1 por cada %d)" % [
-		mes.capitalize(), viajes, flota, visibles, TAXIS_POR_MODELO]
+	tablero.mostrar(mes, viajes, flota)
+	$HUD/Barra/Fila/Flota.text = "%d taxis" % flota
+	$HUD/Barra/Fila/Octubre.set_pressed_no_signal(mes == "octubre")
+	$HUD/Barra/Fila/Noviembre.set_pressed_no_signal(mes == "noviembre")
+	$HUD/Barra/Fila/Menos10.disabled = flota <= FLOTA_MIN
+	$HUD/Barra/Fila/Mas10.disabled = flota >= FLOTA_MAX
 
 
 # ------------------------------------------------------------------
